@@ -29,7 +29,9 @@ export default Node.create({
             },
             'data-consent': {
                 default: 'functional',
-                parseHTML: (element) => element.getAttribute('data-consent'),
+                // The Blade component writes the category on the wrapper only.
+                parseHTML: (element) =>
+                    element.closest('[data-consent]')?.getAttribute('data-consent') || 'functional',
             },
             width: {
                 default: this.options.width,
@@ -43,7 +45,12 @@ export default Node.create({
     },
 
     parseHTML() {
-        return [{ tag: 'iframe[data-consent]' }]
+        // Above the default 50: an embed node that claims every <iframe> would drop
+        // the category and the blocked address, whichever is registered first.
+        return [
+            { tag: 'iframe[data-consent]', priority: 60 },
+            { tag: 'iframe[data-src]', priority: 60 },
+        ]
     },
 
     addCommands() {

@@ -34,7 +34,7 @@ class ConsentIframe extends Node
             ],
             'data-consent' => [
                 'default' => 'functional',
-                'parseHTML' => fn ($DOMNode) => $DOMNode->getAttribute('data-consent'),
+                'parseHTML' => fn ($DOMNode) => $this->categoryOf($DOMNode),
             ],
             'width' => [
                 'default' => $this->options['width'],
@@ -50,9 +50,27 @@ class ConsentIframe extends Node
     public function parseHTML(): array
     {
         return [
-            ['tag' => 'iframe[data-consent]'],
+            // Above the default 50: an embed node that claims every <iframe> would drop
+            // the category and the blocked address, whichever is registered first.
+            ['tag' => 'iframe[data-consent]', 'priority' => 60],
+            ['tag' => 'iframe[data-src]', 'priority' => 60],
             ['tag' => 'div.consent-message--wrapper'],
         ];
+    }
+
+    /**
+     * The iframe's category, or that of the element around it: the Blade component
+     * writes `data-consent` on the wrapper only.
+     */
+    private function categoryOf(\DOMNode $node): ?string
+    {
+        for (; $node instanceof \DOMElement; $node = $node->parentNode) {
+            if ($node->getAttribute('data-consent') !== '') {
+                return $node->getAttribute('data-consent');
+            }
+        }
+
+        return null;
     }
 
     public function renderHTML($node, $HTMLAttributes = []): array
