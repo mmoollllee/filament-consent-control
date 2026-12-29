@@ -4,6 +4,13 @@ All notable changes to `filament-consent-control` will be documented in this fil
 
 ## Unreleased
 
+### Fixed
+- A blocked iframe without a category of its own (`<iframe data-src="…">`, as the Blade
+  component writes it) becomes a consent iframe with the category of the element around it,
+  or `functional`. An embed node used to take it and drop its address.
+- The consent iframe is recognised before an embed node that claims every `<iframe>`,
+  whichever plugin is registered first.
+
 ### Added
 - Cookie-settings button as a **merge tag / shortcode** for sites on
   `mmoollllee/filament-cms`: editors pick "Cookie-Einstellungen (Button)" in the RichEditor
