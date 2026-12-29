@@ -4,6 +4,10 @@ All notable changes to `filament-consent-control` will be documented in this fil
 
 ## Unreleased
 
+### Changed
+- Requires PHP 8.3. On PHP 8.2 Composer can no longer install Filament 5: it refuses
+  `openspout/openspout` up to 4.33.0 for a security advisory, and 4.33.1 needs PHP 8.3.
+
 ### Fixed
 - A blocked iframe without a category of its own (`<iframe data-src="…">`, as the Blade
   component writes it) becomes a consent iframe with the category of the element around it,
